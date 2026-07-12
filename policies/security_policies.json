@@ -1,0 +1,125 @@
+{
+  "version": "1.0",
+  "policies": [
+    {
+      "id": "SG-001",
+      "title": "Public SSH exposure",
+      "severity": "high",
+      "base_score": 55,
+      "match": {
+        "drift_type": "security_group_public_ssh"
+      },
+      "remediation_template": "remove_public_security_group_rule",
+      "requires_approval": false,
+      "explanation": "TCP port 22 is exposed to the public internet."
+    },
+    {
+      "id": "SG-002",
+      "title": "Public RDP exposure",
+      "severity": "critical",
+      "base_score": 65,
+      "match": {
+        "drift_type": "security_group_public_rdp"
+      },
+      "remediation_template": "remove_public_security_group_rule",
+      "requires_approval": false,
+      "explanation": "TCP port 3389 is exposed to the public internet."
+    },
+    {
+      "id": "SG-003",
+      "title": "Public database exposure",
+      "severity": "critical",
+      "base_score": 70,
+      "match": {
+        "drift_type": "security_group_public_database"
+      },
+      "remediation_template": "remove_public_security_group_rule",
+      "requires_approval": true,
+      "explanation": "A database port is exposed to an untrusted network."
+    },
+    {
+      "id": "S3-001",
+      "title": "S3 Public Access Block disabled",
+      "severity": "critical",
+      "base_score": 60,
+      "match": {
+        "drift_type": "s3_public_access_block_disabled"
+      },
+      "remediation_template": "restore_s3_public_access_block",
+      "requires_approval": false,
+      "explanation": "One or more S3 public-access protection settings were disabled."
+    },
+    {
+      "id": "S3-002",
+      "title": "S3 server-side encryption removed",
+      "severity": "high",
+      "base_score": 50,
+      "match": {
+        "drift_type": "s3_encryption_removed"
+      },
+      "remediation_template": "restore_s3_encryption",
+      "requires_approval": false,
+      "explanation": "The approved server-side encryption configuration is missing."
+    },
+    {
+      "id": "CT-001",
+      "title": "CloudTrail logging stopped",
+      "severity": "critical",
+      "base_score": 60,
+      "match": {
+        "drift_type": "cloudtrail_logging_stopped"
+      },
+      "remediation_template": "restart_cloudtrail_logging",
+      "requires_approval": false,
+      "explanation": "AWS control-plane audit logging was stopped."
+    },
+    {
+      "id": "CT-002",
+      "title": "CloudTrail log validation disabled",
+      "severity": "high",
+      "base_score": 48,
+      "match": {
+        "drift_type": "cloudtrail_validation_disabled"
+      },
+      "remediation_template": "restore_cloudtrail_validation",
+      "requires_approval": false,
+      "explanation": "CloudTrail log-file integrity validation was disabled."
+    },
+    {
+      "id": "IAM-001",
+      "title": "Administrator policy attached",
+      "severity": "critical",
+      "base_score": 75,
+      "match": {
+        "drift_type": "iam_administrator_access_attached"
+      },
+      "remediation_template": "review_iam_policy",
+      "requires_approval": true,
+      "explanation": "A highly privileged managed policy was attached to a role."
+    },
+    {
+      "id": "IAM-002",
+      "title": "Wildcard IAM action introduced",
+      "severity": "critical",
+      "base_score": 75,
+      "match": {
+        "drift_type": "iam_wildcard_action_added"
+      },
+      "remediation_template": "review_iam_policy",
+      "requires_approval": true,
+      "explanation": "An IAM policy grants wildcard actions and requires review."
+    },
+    {
+      "id": "EBS-001",
+      "title": "EBS encryption disabled",
+      "severity": "high",
+      "base_score": 58,
+      "match": {
+        "drift_type": "ebs_encryption_disabled"
+      },
+      "remediation_template": "review_ebs_replacement",
+      "requires_approval": true,
+      "explanation": "An EBS volume is unencrypted; remediation may require replacement."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DRY_RUN: "true"
+      DATABASE_PATH: /app/data/audit.db
+    volumes:
+      - ./data:/app/data
+      - ./policies:/app/policies:ro
+
+  dashboard:
+    build: .
+    command: streamlit run dashboard.py --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      API_URL: http://api:8000
+    depends_on:
+      - api

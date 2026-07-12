@@ -1,0 +1,216 @@
+[
+  {
+    "policy_hint": "SG-001",
+    "drift_type": "security_group_public_ssh",
+    "resource_id": "sg-demo-web",
+    "resource_type": "aws_security_group",
+    "before": {
+      "cidr": "10.0.0.0/24",
+      "port": 22
+    },
+    "after": {
+      "cidr": "0.0.0.0/0",
+      "port": 22,
+      "public_exposure": true
+    },
+    "source": "cloudtrail",
+    "actor": "arn:aws:iam::111122223333:user/demo-operator",
+    "terraform_actions": [
+      "update"
+    ],
+    "metadata": {
+      "affected_resources": 1
+    }
+  },
+  {
+    "policy_hint": "SG-002",
+    "drift_type": "security_group_public_rdp",
+    "resource_id": "sg-demo-admin",
+    "resource_type": "aws_security_group",
+    "before": {
+      "cidr": "10.0.0.0/24",
+      "port": 3389
+    },
+    "after": {
+      "cidr": "0.0.0.0/0",
+      "port": 3389,
+      "public_exposure": true
+    },
+    "source": "cloudtrail",
+    "actor": "arn:aws:iam::111122223333:role/demo-role",
+    "terraform_actions": [
+      "update"
+    ],
+    "metadata": {
+      "affected_resources": 1
+    }
+  },
+  {
+    "policy_hint": "SG-003",
+    "drift_type": "security_group_public_database",
+    "resource_id": "sg-demo-db",
+    "resource_type": "aws_security_group",
+    "before": {
+      "cidr": "10.0.1.0/24",
+      "port": 5432
+    },
+    "after": {
+      "cidr": "0.0.0.0/0",
+      "port": 5432,
+      "public_exposure": true
+    },
+    "source": "cloudtrail",
+    "actor": "arn:aws:iam::111122223333:user/db-admin",
+    "terraform_actions": [
+      "update"
+    ],
+    "metadata": {
+      "affected_resources": 2
+    }
+  },
+  {
+    "policy_hint": "S3-001",
+    "drift_type": "s3_public_access_block_disabled",
+    "resource_id": "fyp-secure-demo-bucket",
+    "resource_type": "aws_s3_bucket",
+    "before": {
+      "block_public_acls": true
+    },
+    "after": {
+      "block_public_acls": false,
+      "public_exposure": true
+    },
+    "source": "cloudtrail",
+    "actor": "arn:aws:iam::111122223333:user/storage-admin",
+    "terraform_actions": [
+      "update"
+    ],
+    "metadata": {
+      "affected_resources": 1
+    }
+  },
+  {
+    "policy_hint": "S3-002",
+    "drift_type": "s3_encryption_removed",
+    "resource_id": "fyp-secure-demo-bucket",
+    "resource_type": "aws_s3_bucket",
+    "before": {
+      "encryption": "AES256"
+    },
+    "after": {
+      "encryption": null
+    },
+    "source": "terraform_plan",
+    "actor": "unknown",
+    "terraform_actions": [
+      "update"
+    ],
+    "metadata": {
+      "affected_resources": 1
+    }
+  },
+  {
+    "policy_hint": "CT-001",
+    "drift_type": "cloudtrail_logging_stopped",
+    "resource_id": "fyp-security-trail",
+    "resource_type": "aws_cloudtrail",
+    "before": {
+      "enable_logging": true
+    },
+    "after": {
+      "enable_logging": false
+    },
+    "source": "cloudtrail",
+    "actor": "arn:aws:iam::111122223333:user/auditor",
+    "terraform_actions": [
+      "update"
+    ],
+    "metadata": {
+      "affected_resources": 1
+    }
+  },
+  {
+    "policy_hint": "CT-002",
+    "drift_type": "cloudtrail_validation_disabled",
+    "resource_id": "fyp-security-trail",
+    "resource_type": "aws_cloudtrail",
+    "before": {
+      "enable_log_file_validation": true
+    },
+    "after": {
+      "enable_log_file_validation": false
+    },
+    "source": "terraform_plan",
+    "actor": "unknown",
+    "terraform_actions": [
+      "update"
+    ],
+    "metadata": {
+      "affected_resources": 1
+    }
+  },
+  {
+    "policy_hint": "IAM-001",
+    "drift_type": "iam_administrator_access_attached",
+    "resource_id": "fyp-demo-role",
+    "resource_type": "aws_iam_role_policy_attachment",
+    "before": {
+      "managed_policy": "ReadOnlyAccess"
+    },
+    "after": {
+      "managed_policy": "AdministratorAccess"
+    },
+    "source": "cloudtrail",
+    "actor": "arn:aws:iam::111122223333:user/iam-admin",
+    "terraform_actions": [
+      "update"
+    ],
+    "metadata": {
+      "affected_resources": 1
+    }
+  },
+  {
+    "policy_hint": "IAM-002",
+    "drift_type": "iam_wildcard_action_added",
+    "resource_id": "fyp-demo-policy",
+    "resource_type": "aws_iam_policy",
+    "before": {
+      "actions": [
+        "s3:GetObject"
+      ]
+    },
+    "after": {
+      "actions": [
+        "*"
+      ]
+    },
+    "source": "terraform_plan",
+    "actor": "unknown",
+    "terraform_actions": [
+      "update"
+    ],
+    "metadata": {
+      "affected_resources": 1
+    }
+  },
+  {
+    "policy_hint": "EBS-001",
+    "drift_type": "ebs_encryption_disabled",
+    "resource_id": "vol-demo-data",
+    "resource_type": "aws_ebs_volume",
+    "before": {
+      "encrypted": true
+    },
+    "after": {
+      "encrypted": false
+    },
+    "source": "terraform_plan",
+    "actor": "unknown",
+    "terraform_actions": [
+      "replace"
+    ],
+    "metadata": {
+      "affected_resources": 2
+    }
+  }
+]
